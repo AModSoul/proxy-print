@@ -58,6 +58,8 @@ const processFiles = async (files: File[]) => {
 export function ImageUploader() {
   const { onAdd, isRendering } = useContext(ImagesContext);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showTextField, setShowTextField] = useState(false);
+  const [textValue, setTextValue] = useState("");
 
   const onFileAccept = useCallback(
     ({ files }: FileUploadFileAcceptDetails) => {
@@ -85,28 +87,66 @@ export function ImageUploader() {
     }
   }, [acceptedFiles, fileUpload]);
 
+  
   return (
-    <FileUpload.RootProvider value={fileUpload}>
-      <FileUpload.Trigger asChild>
-        <FileUpload.Dropzone
-          className={css({ cursor: "pointer" })}
-          onClick={(e) => e.preventDefault()}
-        >
-          <FileUpload.Label className={center({ flexDirection: "column" })}>
-            <span>{fileUpload.dragging ? "Drop!" : "Drop files here"}</span>
-            <span
-              className={css({
-                color: "fg.muted",
-                fontSize: "xs",
-                visibility: fileUpload.dragging ? "hidden" : "visible",
-              })}
-            >
-              or click to browse
-            </span>
-          </FileUpload.Label>
-        </FileUpload.Dropzone>
-      </FileUpload.Trigger>
-      <FileUpload.HiddenInput />
-    </FileUpload.RootProvider>
+    <div>
+      <FileUpload.RootProvider value={fileUpload}>
+        <FileUpload.Trigger asChild>
+          <FileUpload.Dropzone
+            className={css({ cursor: "pointer" })}
+            onClick={(e) => e.preventDefault()}
+          >
+            <FileUpload.Label className={center({ flexDirection: "column" })}>
+              <span>{fileUpload.dragging ? "Drop!" : "Drop files here"}</span>
+              <span
+                className={css({
+                  color: "fg.muted",
+                  fontSize: "xs",
+                  visibility: fileUpload.dragging ? "hidden" : "visible",
+                })}
+              >
+                or click to browse
+              </span>
+            </FileUpload.Label>
+          </FileUpload.Dropzone>
+        </FileUpload.Trigger>
+        <FileUpload.HiddenInput />
+      </FileUpload.RootProvider>
+      
+      <button
+        onClick={() => setShowTextField(!showTextField)}
+        className={css({
+          marginTop: "16px",
+          padding: "8px 16px",
+          backgroundColor: "colorPalette.default",
+          color: "white",
+          border: "none",
+          borderRadius: "4px",
+          cursor: "pointer",
+        })}
+      >
+        {showTextField ? "Close Text Field" : "Scryfall Text Import"}
+      </button>
+      
+      {showTextField && (
+        <div className={css({ marginTop: "12px" })}>
+          <textarea
+            value={textValue}
+            onChange={(e) => setTextValue(e.target.value)}
+            placeholder="Enter text here..."
+            className={css({
+              width: "100%",
+              height: "192px", // 8x taller (24px default * 8)
+              padding: "8px",
+              border: "1px solid #ccc",
+              borderRadius: "4px",
+              resize: "vertical", // allows user to resize vertically
+              fontFamily: "inherit",
+              overflow: "auto", // enables scrolling
+            })}
+          />
+        </div>
+      )}
+    </div>
   );
 }

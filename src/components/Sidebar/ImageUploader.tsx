@@ -145,6 +145,26 @@ export function ImageUploader() {
               overflow: "auto", // enables scrolling
             })}
           />
+          <button
+            onClick={() => {
+              // TODO: Add import functionality here
+              console.log("Importing text:", textValue);
+              setShowTextField(false); // Close the text field after import
+              setTextValue(""); // Clear the text
+            }}
+            className={css({
+              marginTop: "8px",
+              padding: "8px 16px",
+              backgroundColor: "colorPalette.default",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+              width: "100%",
+            })}
+          >
+            Import
+          </button>
         </div>
       )}
     </div>
